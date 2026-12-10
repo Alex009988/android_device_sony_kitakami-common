@@ -292,27 +292,6 @@
     <!-- Whether device supports wifi ap mac randomization -->
     <bool name="config_wifi_ap_randomization_supported">false</bool>
 
-    <!-- List of biometric sensors on the device, in decreasing strength. Consumed by AuthService
-         when registering authenticators with BiometricService. Format must be ID:Modality:Strength,
-         where: IDs are unique per device, Modality as defined in BiometricAuthenticator.java,
-         and Strength as defined in Authenticators.java
-
-         IMPORTANT: leave this empty when the fingerprint HAL is AIDL
-         (android.hardware.biometrics.fingerprint-service.lineage). AuthService
-         decides resetLockoutRequiresHardwareAuthToken from this array:
-           !empty -> HIDL path (HidlToAidlSensorAdapter), which then calls
-                    IBiometricsFingerprint@2.1.getService() and fails because
-                    we don't ship the HIDL wrapper.
-           empty  -> AIDL path, which uses the IFingerprint/default service
-                    we DO ship (sensor strength is read from the AIDL HAL's
-                    SensorProps.sensorStrength, configured via the
-                    persist.vendor.fingerprint.sensor_strength sysprop). -->
-    <string-array name="config_biometric_sensors" translatable="false">
-    </string-array>
-    
-    <!-- Whether to cancel fingerprint operation if not idle -->
-    <bool name="config_fpCancelIfNotIdle">true</bool>
-
     <!-- GNSS framework configuration. GnssLocationProvider reads PSDS
          server URLs from this resource (not from /system/etc/gps.conf,
          which is legacy and only read by the Qualcomm daemon chain).
