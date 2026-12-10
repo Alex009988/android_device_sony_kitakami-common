@@ -113,7 +113,7 @@ cc_library_shared {
     compile_multilib: "both",
 }
 
-// liblights-core stub (AS liblights-core.so; fingerprint.msm8994 dlopen)
+// liblights-core stub (AS liblights-core.so; thermal-engine illumination sniffer)
 cc_library_shared {
     name: "liblights-core_vendor_shim",
     stem: "liblights-core",

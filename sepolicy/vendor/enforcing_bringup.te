@@ -28,9 +28,6 @@ allow hal_camera_default sysfs:file { getattr open read };
 allow hal_camera_default system_file:file { getattr open read };
 allow hal_camera_default vndbinder_device:chr_file { ioctl open read write };
 
-# hal_fingerprint_default
-allow hal_fingerprint_default device:chr_file { ioctl open read write };
-
 # hal_gatekeeper_default
 allow hal_gatekeeper_default device:chr_file { ioctl open read write };
 allow hal_gatekeeper_default system_prop:file { getattr open read };
